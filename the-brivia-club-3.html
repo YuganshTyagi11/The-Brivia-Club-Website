@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Brivia Club — Swipe. Match. Build.</title>
+<title>The Brivia Club - Swipe. Match. Build.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
@@ -73,6 +73,7 @@
   nav.main-nav a::after{content:""; position:absolute; left:0; bottom:-7px; width:0; height:1px; background:var(--burgundy); transition:width .25s ease;}
   nav.main-nav a:hover{opacity:1;}
   nav.main-nav a:hover::after{width:100%;}
+  #intros{scroll-margin-top:80px;}
   .nav-right{display:flex; align-items:center; gap:16px;}
   .btn{
     font-size:14.5px; font-weight:600; padding:12px 26px; border-radius:999px;
@@ -119,72 +120,130 @@
   @keyframes fadeUp{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
 
   /* ===== Hero visual / swipe stage ===== */
-  .hero-visual{position:relative; height:600px;}
+  .hero-visual{position:relative; height:600px; perspective:1200px; perspective-origin:50% 50%; overflow:hidden;}
   .stage-panel{
     position:absolute; inset:0; border-radius:var(--radius-lg);
     background:linear-gradient(155deg, #1c1512 0%, #2b1c15 55%, var(--burgundy) 130%);
     box-shadow:0 40px 80px -20px rgba(20,16,14,0.35);
     overflow:hidden;
+    transform-style:preserve-3d;
   }
   .stage-panel::before{
-    content:""; position:absolute; inset:0; opacity:0.5;
-    background:radial-gradient(circle at 75% 15%, rgba(255,255,255,0.10), transparent 55%);
+    content:""; position:absolute; inset:0; opacity:0.6;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(118,34,11,0.05) 0%, transparent 60%);
+    z-index:0;
+  }
+  .stage-panel::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(135deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:50px 50px, 50px 50px;
+    pointer-events:none;
   }
 
   .card-deck{
-    position:absolute; left:50%; top:48%; transform:translate(-50%,-50%);
-    width:300px; height:380px;
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:300px; height:340px;
   }
   .profile-card{
     position:absolute; inset:0; border-radius:22px; background:var(--cream);
-    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    box-shadow:0 30px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.15);
     display:flex; flex-direction:column; overflow:hidden;
     transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .5s ease;
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
   }
   .profile-card .avatar{
-    height:62%; display:flex; align-items:center; justify-content:center;
+    height:70%; display:flex; align-items:center; justify-content:center;
     font-family:var(--serif); font-size:64px; font-weight:600; color:#fff;
     position:relative;
+    transform-style:preserve-3d;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+    border-radius:22px 22px 0 0;
+    overflow:hidden;
+  }
+  .profile-card .avatar .card-photo{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 15%; z-index:1;
   }
   .profile-card .avatar .status-dot{
     position:absolute; top:16px; right:16px; width:11px; height:11px; border-radius:50%;
     background:#3fb27f; border:2px solid rgba(255,255,255,0.85);
+    transform:translateZ(10px);
+    box-shadow:0 0 10px rgba(63,178,127,0.4);
+    z-index:2;
   }
-  .profile-card .info{padding:18px 20px; flex:1; display:flex; flex-direction:column; justify-content:center;}
-  .profile-card .info .pname{font-family:var(--serif); font-size:21px; font-weight:600; color:var(--black); margin-bottom:2px;}
+  .profile-card .info{padding:14px 20px; flex:1; display:flex; flex-direction:column; justify-content:center;}
+  .profile-card .info .pname{font-family:var(--serif); font-size:21px; font-weight:600; color:var(--black); margin-top:6px; margin-bottom:2px;}
   .profile-card .info .prole{font-size:13px; color:var(--burgundy); font-weight:600; margin-bottom:10px;}
   .profile-card .info .ptags{display:flex; gap:6px; flex-wrap:wrap;}
   .profile-card .info .ptags span{
     font-size:11px; font-weight:600; color:var(--ink-soft);
     border:1px solid var(--line); padding:4px 10px; border-radius:999px;
+    background:rgba(255,255,255,0.8);
+    box-shadow:0 4px 12px rgba(0,0,0,0.15), 0 1px 0 rgba(255,255,255,0.4);
+    transform:translateZ(8px);
   }
 
+  .profile-card.front{
+    transform:translateZ(20px) scale(1.02);
+    box-shadow:0 40px 100px rgba(0,0,0,0.45), 0 0 60px rgba(118,34,11,0.18);
+  }
+  .profile-card.front .avatar .status-dot{
+    background:#3fb27f; border-color:rgba(255,255,255,0.95);
+  }
+  .profile-card.front .info .pname{color:var(--black);}
+  .profile-card.front .info .prole{color:var(--burgundy);}
+  
   .swipe-arrow{
     position:absolute; width:52px; height:52px; z-index:30;
     opacity:0; pointer-events:none;
     filter:drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    transform-style:preserve-3d;
   }
   .swipe-arrow svg{width:100%; height:100%;}
 
   .connected-badge{
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0.8);
     background:rgba(255,255,255,0.98); border-radius:999px;
-    padding:12px 26px 12px 14px; display:flex; align-items:center; gap:10px;
-    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    padding:16px 32px 16px 40px; display:flex; align-items: center; gap:16px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.5), 0 0 60px rgba(31,178,121,0.15);
     opacity:0; z-index:40; pointer-events:none;
     transition:opacity .4s ease, transform .4s cubic-bezier(.34,1.56,.64,1);
+    backdrop-filter:blur(20px);
   }
   .connected-badge.show{opacity:1; transform:translate(-50%,-50%) scale(1);}
+  .connected-badge .beam{
+    position:absolute; left:50%; top:50%; width:4px; height:48px; margin-left:-2px;
+    background:linear-gradient(to top, rgba(31,178,121,0.8), transparent);
+    border-radius:2px;
+    box-shadow:0 0 20px rgba(31,178,121,0.5), 0 0 40px rgba(31,178,121,0.3);
+    animation:beamPulse 2s ease-in-out infinite;
+  }
+  @keyframes beamPulse{0%,100%{opacity:0.8; transform:scaleY(1);}50%{opacity:0.4; transform:scaleY(0.6);}}
   .connected-badge .dots{display:flex; align-items:center;}
   .connected-badge .dots span{
-    width:26px; height:26px; border-radius:50%; border:2px solid #fff;
-    margin-left:-8px; display:flex; align-items:center; justify-content:center;
-    font-family:var(--serif); font-size:11px; font-weight:700; color:#fff;
+    width:30px; height:30px; border-radius:50%; border:2px solid #fff;
+    margin-left:-12px; display:flex; align-items-center; justify-content:center;
+    font-family:var(--serif); font-size:12px; font-weight:700; color:#fff;
   }
   .connected-badge .dots span:first-child{margin-left:0;}
-  .connected-badge .label{font-size:13px; font-weight:700; color:var(--black); white-space:nowrap;}
-  .connected-badge .label small{display:block; font-size:10.5px; font-weight:500; color:var(--ink-soft);}
+  .connected-badge .label{font-size:14px; font-weight:700; color:var(--black); white-space:nowrap;}
+  .connected-badge .label small{display:block; font-size:11px; font-weight:500; color:var(--ink-soft);}
 
+  .particles{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .dot{width:6px; height:6px; background:rgba(255,255,255,0.8); border-radius:50%; position:absolute; animation:floatParticle 8s ease-in-out infinite;}
+  @keyframes floatParticle{
+    0%,100%{transform:translateY(0) translateX(0); opacity:0.5;}
+    33%{transform:translateY(-30px) translateX(20px); opacity:0.8;}
+    66%{transform:translateY(20px) translateX(-20px); opacity:0.7;}
+  }
+
+  .hero-visual{
+    position:relative; height:600px; perspective:1200px; perspective-origin:50% 50%; overflow:hidden;
+  }
   .sound-toggle{
     position:absolute; bottom:20px; right:20px; z-index:35;
     width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.35);
@@ -196,18 +255,19 @@
   .sound-toggle svg{width:16px; height:16px; stroke:#fff; fill:none; stroke-width:1.8;}
 
   .stage-caption{
-    position:absolute; left:24px; bottom:22px; z-index:20;
+    position:absolute; left:24px; bottom:35px; z-index:20;
     color:rgba(255,255,255,0.75); font-size:12.5px; font-weight:500; letter-spacing:0.5px;
   }
 
   .quote-overlay{
-    position:absolute; left:-30px; bottom:-36px; width:290px; z-index:50;
-    background:var(--cream); border-radius:20px; padding:24px 26px;
-    box-shadow:0 30px 60px rgba(20,16,14,0.18);
+    position:absolute; left:16px; top:24px; width:230px; z-index:50;
+    background:var(--cream); border-radius:16px; padding:14px 16px;
+    box-shadow:0 15px 40px rgba(20,16,14,0.18), 0 0 50px rgba(118,34,11,0.1);
+    filter:drop-shadow(10px 10px 30px rgba(0,0,0,0.3));
   }
-  .quote-overlay .stars{color:var(--burgundy); font-size:14px; letter-spacing:2px; margin-bottom:10px;}
-  .quote-overlay p{font-family:var(--serif); font-style:italic; font-size:16px; line-height:1.45; color:var(--black); margin-bottom:12px;}
-  .quote-overlay .who{font-size:12.5px; color:var(--ink-soft); font-weight:600;}
+  .quote-overlay .stars{color:var(--burgundy); font-size:11px; letter-spacing:2px; margin-bottom:6px;}
+  .quote-overlay p{font-family:var(--serif); font-style:italic; font-size:13px; line-height:1.35; color:var(--black); margin-bottom:6px;}
+  .quote-overlay .who{font-size:10.5px; color:var(--ink-soft); font-weight:600;}
 
   /* ===== Stats strip ===== */
   .stats-strip{
@@ -221,7 +281,7 @@
   .stat-divider{width:1px; height:52px; background:var(--line); align-self:center; margin-top:20px;}
 
   /* ===== Section shared ===== */
-  section{padding:84px 48px;}
+  section{padding:52px 48px;}
   .sec-head{max-width:640px; margin:0 auto 44px; text-align:center;}
   .sec-eyebrow{font-size:12.5px; font-weight:700; letter-spacing:2.5px; color:var(--burgundy); text-transform:uppercase; margin-bottom:18px; display:block;}
   .sec-title{font-family:var(--serif); font-size:42px; font-weight:600; letter-spacing:-0.5px; color:var(--black);}
@@ -247,18 +307,23 @@
   .people-card:hover{transform:translateY(-8px); box-shadow:0 26px 50px rgba(20,16,14,0.14);}
   .people-card .pc-avatar{
     height:190px; display:flex; align-items:center; justify-content:center; position:relative;
-    font-family:var(--serif); font-size:46px; font-weight:600; color:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
+    transform-style:preserve-3d;
   }
   .people-card .pc-avatar.has-photo{height:250px; padding:0; overflow:hidden; background-size:cover; background-position:center;}
   .people-card .pc-avatar.has-photo::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,16,14,.08),rgba(20,16,14,.46));}
-  .people-card .pc-avatar .pc-photo{position:relative; z-index:1; width:100%; height:100%; object-fit:cover; object-position:center; filter:saturate(.94);}
+  .people-card .pc-avatar .pc-photo{position:relative; z-index:1; width:100%; height:100%; object-fit:cover; object-position:top center; filter:saturate(.94);}
   .people-card .pc-avatar .dot{position:absolute; z-index:2; top:14px; right:14px; width:10px; height:10px; border-radius:50%; background:#3fb27f; border:2px solid rgba(255,255,255,0.9);}
-  .people-card .pc-body{padding:18px 20px 22px;}
-  .people-card .pc-name{font-family:var(--serif); font-size:18px; font-weight:600; color:var(--black);}
+  .people-card .pc-avatar .dot::after{content:""; position:absolute; inset:-4px; border-radius:50%; background:linear-gradient(135deg, rgba(63,178,127,0.4), transparent 50%); animation:glow 3s ease-in-out infinite;}
+  @keyframes glow{0%,100%{box-shadow:0 0 5px rgba(63,178,127,0.3);}50%{box-shadow:0 0 20px rgba(63,178,127,0.6);}}
+  .people-card .pc-body{padding:20px 20px 22px;}
+  .people-card .pc-name{font-family:var(--serif); font-size:18px; font-weight:600; color:var(--black); margin-top:12px;}
   .people-card .pc-role{font-size:12.5px; color:var(--burgundy); font-weight:600; margin:2px 0 2px;}
   .people-card .pc-location{font-size:11.5px; color:var(--ink-soft); font-weight:500; margin-bottom:10px;}
   .people-card .pc-tags{display:flex; gap:6px; flex-wrap:wrap;}
-  .people-card .pc-tags span{font-size:10.5px; font-weight:600; color:var(--ink-soft); border:1px solid var(--line); padding:4px 9px; border-radius:999px;}
+  .people-card .pc-tags span{font-size:10.5px; font-weight:600; color:var(--ink-soft); border:1px solid var(--line); padding:4px 9px; border-radius:999px; background:rgba(255,255,255,0.8); box-shadow:0 4px 12px rgba(0,0,0,0.15); transform:translateZ(8px);}
 
   /* ===== Scrollytelling: pinned card filmstrip + tilted panel reveal ===== */
   .scrolly{background:var(--cream); padding:0; overflow:visible;}
@@ -338,7 +403,9 @@
     width:66px; height:66px; border-radius:50%; flex-shrink:0;
     display:flex; align-items:center; justify-content:center;
     font-family:var(--serif); font-weight:600; color:#fff; font-size:21px;
+    overflow:hidden; position:relative;
   }
+  .mini-avatar .mini-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center;}
   .mini-info{flex:1; min-width:0;}
   .mini-name{font-family:var(--serif); font-weight:600; font-size:20px; color:var(--black);}
   .mini-role{font-size:13.5px; color:var(--ink-soft); font-weight:500; margin-top:2px;}
@@ -357,20 +424,6 @@
     background:var(--burgundy); border:none; padding:11px 18px; border-radius:999px;
     white-space:nowrap; flex-shrink:0;
   }
-  .mini-discover{
-    background:linear-gradient(120deg, var(--burgundy) 0%, var(--burgundy-light) 100%);
-    color:#fff; padding:32px; align-items:flex-start; flex-direction:column; gap:8px;
-  }
-  .mini-discover .md-title{font-family:var(--serif); font-size:23px; font-weight:600;}
-  .mini-discover .md-sub{font-size:13.5px; color:rgba(255,255,255,0.8); max-width:440px;}
-  .mini-discover .md-avatars{display:flex; margin-top:12px;}
-  .mini-discover .md-avatars span{
-    width:30px; height:30px; border-radius:50%; margin-left:-8px;
-    border:2px solid var(--burgundy-light); display:flex; align-items:center; justify-content:center;
-    font-family:var(--serif); font-size:11px; font-weight:700; color:#fff;
-  }
-  .mini-discover .md-avatars span:first-child{margin-left:0;}
-  .mini-discover .md-stats{display:flex; gap:18px; margin-top:3px; font-size:11px; font-weight:700; letter-spacing:0.35px; color:rgba(255,255,255,0.75); text-transform:uppercase;}
   .mini-connected{
     background:var(--black); color:#fff; align-items:center; justify-content:center;
     text-align:center; flex-direction:column; gap:8px; padding:32px;
@@ -429,7 +482,7 @@
   .feature-network .network-orbit{position:absolute; width:290px; height:290px; border:1px solid rgba(255,255,255,.22); border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-18deg);}
   .feature-network .network-orbit::after{content:""; position:absolute; inset:34px; border:1px dashed rgba(255,255,255,.2); border-radius:50%;}
   .network-profile{position:absolute; left:50%; top:50%; width:132px; height:166px; transform:translate(-50%,-50%); background:var(--cream); border-radius:18px; box-shadow:0 22px 40px rgba(0,0,0,.3); overflow:hidden; text-align:left;}
-  .network-profile .np-avatar{height:92px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--serif); font-size:27px; font-weight:600; background:linear-gradient(135deg,#3a2a9e,#5a3fd6);}
+  .network-profile .np-avatar{height:92px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--serif); font-size:27px; font-weight:600; background:linear-gradient(135deg,#3a2a9e,#5a3fd6); background-size:cover; background-position:center;}
   .network-profile .np-name{font-family:var(--serif); font-size:13px; font-weight:600; padding:12px 12px 1px; color:var(--black);}
   .network-profile .np-role{font-size:9px; color:var(--burgundy); padding:0 12px; font-weight:700;}
   .network-chip{position:absolute; display:flex; align-items:center; gap:8px; padding:10px 14px; background:rgba(255,255,255,.94); border-radius:999px; box-shadow:0 12px 25px rgba(0,0,0,.2); font-size:11px; font-weight:700; color:var(--ink);}
@@ -446,7 +499,7 @@
   .connect-line{position:absolute; width:46%; height:1px; background:linear-gradient(90deg,transparent,#e3a98e,transparent); left:27%; top:45%;}
   .connect-line::after{content:""; position:absolute; left:50%; top:50%; width:14px; height:14px; border-radius:50%; background:#3fb27f; transform:translate(-50%,-50%); box-shadow:0 0 0 8px rgba(63,178,127,.14),0 0 24px rgba(63,178,127,.8);}
   .connect-person{position:absolute; top:28%; width:120px; text-align:center; color:#fff;}.connect-person.left{left:12%;}.connect-person.right{right:12%;}
-  .connect-person .cp-avatar{width:76px; height:76px; margin:0 auto 12px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--serif); font-weight:600; font-size:22px; border:3px solid rgba(255,255,255,.75); box-shadow:0 15px 25px rgba(0,0,0,.28);}.connect-person.left .cp-avatar{background:linear-gradient(135deg,#76220b,#c05a32);}.connect-person.right .cp-avatar{background:linear-gradient(135deg,#2b6e4f,#3fb27f);}
+  .connect-person .cp-avatar{width:76px; height:76px; margin:0 auto 12px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--serif); font-weight:600; font-size:22px; border:3px solid rgba(255,255,255,.75); box-shadow:0 15px 25px rgba(0,0,0,.28); background-size:cover; background-position:center;}.connect-person.left .cp-avatar{background:linear-gradient(135deg,#76220b,#c05a32);}.connect-person.right .cp-avatar{background:linear-gradient(135deg,#2b6e4f,#3fb27f);}
   .connect-person strong{display:block; font-family:var(--serif); font-size:15px;}.connect-person small{display:block; color:rgba(255,255,255,.62); font-size:10px; margin-top:3px;}
   .connect-caption{position:absolute; left:0; right:0; bottom:18%; text-align:center; color:rgba(255,255,255,.68); font-size:12px; letter-spacing:.3px;}
 
@@ -490,7 +543,27 @@
   .st-tilt-panel::after{content:""; position:absolute; left:0; right:0; top:48%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent); pointer-events:none;}
   .live-panel-content{position:relative; z-index:2; height:100%; padding:28px 38px 24px; display:flex; flex-direction:column;}
   .live-panel-head,.live-panel-foot{display:flex; align-items:center; justify-content:space-between; gap:20px; color:rgba(255,255,255,.62); font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;}
-  .live-status{display:inline-flex; align-items:center; gap:9px; color:#fff;}.live-status i{width:8px; height:8px; border-radius:50%; background:#3fb27f; box-shadow:0 0 0 5px rgba(63,178,127,.15),0 0 18px rgba(63,178,127,.8);}
+  .live-status{display:inline-flex; align-items:center; gap:12px;}.live-status .orb{
+  width:28px; height:28px; margin-right:6px;
+  position:relative; border-radius:50%; background:rgba(255,255,255,0.1);
+  box-shadow:0 0 0 1px rgba(255,255,255,0.3), inset 0 0 20px rgba(31,178,121,0.3),
+    0 0 30px rgba(31,178,121,0.4), 0 10px 40px rgba(0,0,0,0.4);
+  animation:orbPulse 2s ease-in-out infinite;
+}
+.live-status .orb::before{
+  content:""; position:absolute; inset:50%; border-radius:50%; background:rgba(31,178,121,0.15);
+  animation:orbInner 2s ease-in-out infinite;
+}
+.live-status .orb::after{
+  content:""; position:absolute; top:50%; left:50%; width:4px; height:4px; margin:-2px 0 0 -2px;
+  border-radius:50%; background:#3fb27f; box-shadow:0 0 10px rgba(31,178,121,0.8);
+  animation:orbGlint 2s ease-in-out infinite;
+}
+@keyframes orbPulse{0%,100%{transform:scale(1); box-shadow:0 0 0 1px rgba(255,255,255,0.3), inset 0 0 20px rgba(31,178,121,0.3), 0 0 30px rgba(31,178,121,0.4), 0 10px 40px rgba(0,0,0,0.4);}50%{transform:scale(1.15); box-shadow:0 0 0 3px rgba(255,255,255,0.5), inset 0 0 30px rgba(31,178,121,0.5), 0 0 50px rgba(31,178,121,0.6), 0 15px 60px rgba(0,0,0,0.5);}}
+@keyframes orbInner{0%,100%{opacity:0.3; transform:scale(1);}50%{opacity:0.6; transform:scale(0.8);}}
+@keyframes orbGlint{0%,100%{transform:translate(-50%,-50%) rotate(0deg); opacity:0.8;}50%{transform:translate(-50%,-50%) rotate(180deg); opacity:0.4;}}
+
+.live-status i{width:8px; height:8px; border-radius:50%; background:#3fb27f; box-shadow:0 0 0 5px rgba(63,178,127,.15),0 0 18px rgba(63,178,127,.8); display:none;}
   .live-panel-center{display:flex; align-items:center; justify-content:center; gap:34px; flex:1; padding:28px 0 16px;}
   .live-person{width:190px; padding:18px 16px; border:1px solid rgba(255,255,255,.14); border-radius:20px; background:rgba(255,255,255,.07); text-align:center; color:#fff; box-shadow:0 18px 40px rgba(0,0,0,.16);}
   .live-avatar{width:82px; height:82px; margin:0 auto 14px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:25px; font-weight:600; color:#fff; border:3px solid rgba(255,255,255,.78); box-shadow:0 14px 28px rgba(0,0,0,.28);}
@@ -507,6 +580,204 @@
   .live-quote{max-width:640px; margin:0 auto; padding:0 20px; text-align:center; color:#fff; opacity:0;}
   .live-quote .stars{margin-bottom:10px; color:#e3a98e; font-size:13px; letter-spacing:4px;}.live-quote p{margin-bottom:10px; font-family:var(--serif); font-style:italic; font-size:24px; line-height:1.3;}.live-quote .who{font-size:11px; color:rgba(255,255,255,.62);}
   .live-panel-foot{padding-top:20px; border-top:1px solid rgba(255,255,255,.12); font-size:10px; letter-spacing:.7px;}.live-panel-foot span:last-child{color:rgba(255,255,255,.42);}
+
+  /* ===== Sequential 3D Animation Process ===== */
+  .seq-anim-container{
+    position:absolute; inset:0; z-index:10; pointer-events:none;
+    perspective:1200px; transform-style:preserve-3d; overflow:hidden;
+  }
+  .seq-scene{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:scale(0.95) translateZ(-50px);
+    transition:opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    transform-style:preserve-3d;
+  }
+  .seq-scene.active{opacity:1; transform:scale(1) translateZ(0);}
+  .seq-scene.exit{opacity:0; transform:scale(1.05) translateZ(50px);}
+
+  /* Scene 1: Matchmaking */
+  .scene-matchmaking{flex-direction:column; gap:30px;}
+  .scene-matchmaking .profiles-row{display:flex; align-items:center; gap:40px; transform-style:preserve-3d;}
+  .scene-matchmaking .profile-3d{
+    width:140px; height:180px; border-radius:20px; background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(10px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform-style:preserve-3d; transform:translateZ(20px);
+    animation:floatProfile 4s ease-in-out infinite;
+  }
+  .scene-matchmaking .profile-3d:nth-child(3){animation-delay:-2s;}
+  .scene-matchmaking .profile-3d .avatar-3d{
+    width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:22px; font-weight:600; color:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.3);
+  }
+  .scene-matchmaking .profile-3d .avatar-3d.priya{background:linear-gradient(135deg,#76220b,#c05a32);}
+  .scene-matchmaking .profile-3d .avatar-3d.marcus{background:linear-gradient(135deg,#2b6e4f,#3fb27f);}
+  .scene-matchmaking .profile-3d .pname-3d{font-family:var(--serif); font-size:14px; font-weight:600; color:#fff;}
+  .scene-matchmaking .profile-3d .prole-3d{font-size:10px; color:rgba(255,255,255,0.6);}
+  .scene-matchmaking .link-icon-3d{
+    width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,#ff6b35,#ff8c42);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 30px rgba(255,107,53,0.6), 0 0 60px rgba(255,107,53,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+    animation:rotateIcon 3s linear infinite, pulseIcon 2s ease-in-out infinite;
+    transform-style:preserve-3d; transform:translateZ(30px);
+  }
+  .scene-matchmaking .link-icon-3d svg{width:28px; height:28px; stroke:#fff; stroke-width:2; fill:none;}
+  .scene-matchmaking .pulse-ring{
+    position:absolute; width:200px; height:200px; border-radius:50%;
+    border:2px solid rgba(255,107,53,0.4); animation:pulseRing 2s ease-out infinite;
+  }
+  .scene-matchmaking .scene-label{
+    position:absolute; bottom:40px; font-size:11px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.8); text-align:center;
+  }
+
+  /* Scene 2: Connection Building */
+  .scene-connection{flex-direction:column; gap:20px;}
+  .scene-connection .pipeline-container{
+    display:flex; align-items:center; gap:30px; transform-style:preserve-3d;
+  }
+  .scene-connection .glass-pipe{
+    width:120px; height:40px; border-radius:20px; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.15); backdrop-filter:blur(8px);
+    position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  }
+  .scene-connection .glass-pipe::before{
+    content:""; position:absolute; top:50%; left:-100%; width:100%; height:2px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    animation:flowLight 2s linear infinite;
+  }
+  .scene-connection .floating-icon{
+    width:50px; height:50px; border-radius:16px; background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3); animation:floatIcon 3s ease-in-out infinite;
+  }
+  .scene-connection .floating-icon svg{width:24px; height:24px; stroke:#fff; stroke-width:2; fill:none;}
+  .scene-connection .scene-label{
+    position:absolute; bottom:40px; font-size:11px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.8); text-align:center;
+  }
+
+  /* Scene 3: Project Initiation */
+  .scene-project{flex-direction:column; gap:20px;}
+  .scene-project .hub-container{
+    display:flex; align-items:center; gap:30px; transform-style:preserve-3d;
+  }
+  .scene-project .data-line{
+    width:80px; height:2px; background:linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+    position:relative; overflow:hidden;
+  }
+  .scene-project .data-line::before{
+    content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+    animation:flowLight 1.5s linear infinite;
+  }
+  .scene-project .center-hub{
+    width:100px; height:100px; border-radius:24px; background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(10px);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform-style:preserve-3d; transform:translateZ(20px);
+    animation:rotateHub 6s linear infinite;
+  }
+  .scene-project .gear-icon{
+    width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,0.15);
+    border:2px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  }
+  .scene-project .gear-icon svg{width:28px; height:28px; stroke:#fff; stroke-width:1.5; fill:none;}
+  .scene-project .handshake-icon{
+    position:absolute; top:-20px; left:50%; transform:translateX(-50%) translateZ(40px);
+    width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,#ff6b35,#ff8c42);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 40px rgba(255,107,53,0.5), 0 10px 30px rgba(0,0,0,0.4);
+    animation:floatIcon 2s ease-in-out infinite;
+  }
+  .scene-project .handshake-icon svg{width:28px; height:28px; stroke:#fff; stroke-width:2; fill:none;}
+  .scene-project .scene-label{
+    position:absolute; bottom:40px; font-size:11px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.8); text-align:center;
+  }
+
+  /* Scene 4: Success */
+  .scene-success{flex-direction:column; gap:20px;}
+  .scene-success .result-card{
+    width:320px; padding:30px; border-radius:24px; background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(12px);
+    box-shadow:0 25px 70px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+    text-align:center; transform-style:preserve-3d; transform:translateZ(20px);
+  }
+  .scene-success .result-card .stars-3d{
+    display:flex; justify-content:center; gap:8px; margin-bottom:16px;
+  }
+  .scene-success .result-card .star-3d{
+    width:28px; height:28px; color:#ffc107; opacity:0;
+    animation:starAppear 0.5s ease-out forwards;
+    filter:drop-shadow(0 0 10px rgba(255,193,7,0.8));
+  }
+  .scene-success .result-card .star-3d:nth-child(1){animation-delay:0.2s;}
+  .scene-success .result-card .star-3d:nth-child(2){animation-delay:0.4s;}
+  .scene-success .result-card .star-3d:nth-child(3){animation-delay:0.6s;}
+  .scene-success .result-card .star-3d:nth-child(4){animation-delay:0.8s;}
+  .scene-success .result-card .star-3d:nth-child(5){animation-delay:1s;}
+  .scene-success .result-card .quote-3d{
+    font-family:var(--serif); font-style:italic; font-size:16px; line-height:1.5;
+    color:#fff; margin-bottom:16px;
+  }
+  .scene-success .result-card .quote-3d .highlight{
+    color:#ffc107; text-shadow:0 0 20px rgba(255,193,7,0.8);
+    animation:glowText 2s ease-in-out infinite;
+  }
+  .scene-success .result-card .signature{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);
+  }
+  .scene-success .result-card .signature .seal{
+    width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#ff6b35,#ff8c42);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 20px rgba(255,107,53,0.5), 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .scene-success .result-card .signature .seal svg{width:22px; height:22px; stroke:#fff; stroke-width:2; fill:none;}
+  .scene-success .result-card .signature .date{font-size:12px; color:rgba(255,255,255,0.7); font-weight:600;}
+  .scene-success .scene-label{
+    position:absolute; bottom:40px; font-size:11px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.8); text-align:center;
+  }
+
+  /* Animations */
+  @keyframes floatProfile{0%,100%{transform:translateY(0) translateZ(20px);}50%{transform:translateY(-10px) translateZ(30px);}}
+  @keyframes rotateIcon{from{transform:rotate(0deg) translateZ(30px);}to{transform:rotate(360deg) translateZ(30px);}}
+  @keyframes pulseIcon{0%,100%{box-shadow:0 0 30px rgba(255,107,53,0.6), 0 0 60px rgba(255,107,53,0.4), inset 0 2px 4px rgba(255,255,255,0.3);}50%{box-shadow:0 0 50px rgba(255,107,53,0.8), 0 0 80px rgba(255,107,53,0.6), inset 0 2px 4px rgba(255,255,255,0.3);}}
+  @keyframes pulseRing{0%{transform:scale(0.5); opacity:1;}100%{transform:scale(2); opacity:0;}}
+  @keyframes flowLight{from{left:-100%;}to{left:200%;}}
+  @keyframes floatIcon{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @keyframes rotateHub{from{transform:rotate(0deg) translateZ(20px);}to{transform:rotate(360deg) translateZ(20px);}}
+  @keyframes starAppear{from{opacity:0; transform:scale(0) rotate(-180deg);}to{opacity:1; transform:scale(1) rotate(0deg);}}
+  @keyframes glowText{0%,100%{text-shadow:0 0 20px rgba(255,193,7,0.8);}50%{text-shadow:0 0 40px rgba(255,193,7,1), 0 0 60px rgba(255,193,7,0.6);}}
+
+  /* Progress indicator */
+  .seq-progress{
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:20;
+  }
+  .seq-progress .step-dot{
+    width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.3);
+    transition:all 0.3s ease;
+  }
+  .seq-progress .step-dot.active{background:#ff6b35; box-shadow:0 0 10px rgba(255,107,53,0.8); width:24px; border-radius:4px;}
+
+  @media (max-width:900px){
+    .seq-scene{flex-direction:column !important;}
+    .scene-matchmaking .profiles-row{flex-direction:column; gap:20px;}
+    .scene-matchmaking .profile-3d{width:120px; height:150px;}
+    .scene-connection .pipeline-container{flex-direction:column; gap:20px;}
+    .scene-connection .glass-pipe{width:100px; height:30px;}
+    .scene-project .hub-container{flex-direction:column; gap:20px;}
+    .scene-project .data-line{width:2px; height:60px;}
+    .scene-success .result-card{width:280px; padding:20px;}
+  }
 
   @media (max-width:900px){
     .st-cards-sticky{display:flex; flex-direction:column; gap:26px; padding:65px 24px 84px;}
@@ -667,9 +938,9 @@
     <nav class="main-nav">
       <ul>
         <li><a href="#discover">Discover</a></li>
-        <li><a href="#members">Members</a></li>
-        <li><a href="#stories">Stories</a></li>
-        <li><a href="#" >Blog</a></li>
+        <li><a href="#members">How It Works</a></li>
+        <li><a href="#intros">Intros</a></li>
+        <li><a href="#blog">Join</a></li>
       </ul>
     </nav>
     <div class="nav-right">
@@ -701,9 +972,11 @@
           </svg>
         </div>
         <div class="connected-badge" id="connectedBadge">
+          <div class="beam"></div>
           <div class="dots"><span style="background:#76220b;">A</span><span style="background:#3a2a9e;">J</span></div>
           <div class="label">Connected<small>New introduction made</small></div>
         </div>
+        <div class="particles" id="particles"></div>
         <div class="stage-caption">Discover → Swipe → Connect → Build</div>
         <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
           <svg id="soundIconOn" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13"/></svg>
@@ -712,7 +985,7 @@
       <div class="quote-overlay">
         <div class="stars">★★★★★</div>
         <p>"You might call it a match. We call it the beginning."</p>
-        <div class="who">— Founder</div>
+        <div class="who">- Founder</div>
       </div>
     </div>
   </div>
@@ -745,7 +1018,7 @@
       <div class="st-copy">
         <span class="sec-eyebrow">How it works</span>
         <h2 class="sec-title">Your next introduction<br><em>starts here</em></h2>
-        <p>Keep scrolling — this is what happens behind the scenes every time a new member joins the club.</p>
+        <p>Keep scrolling - this is what happens behind the scenes every time a new member joins the club.</p>
       </div>
       <div class="st-window">
         <div class="st-filmstrip" id="stFilmstrip"></div>
@@ -753,48 +1026,106 @@
     </div>
   </div>
 
-  <div class="st-tilt-outer">
+  <div class="st-tilt-outer" id="intros">
     <div class="st-tilt-sticky">
       <span class="sec-eyebrow">Live now</span>
       <h2 class="sec-title">Introductions <em>happening right now</em></h2>
       <div class="st-tilt-panel" id="stTiltPanel">
-        <div class="live-panel-content">
-          <div class="live-panel-head">
-            <span class="live-status"><i></i> Live introduction</span>
-            <span>2,084 members online</span>
-          </div>
-          <div class="live-panel-center">
-            <div class="live-person">
-              <div class="live-avatar priya">PN</div>
-              <strong>Priya Nandakumar</strong>
-              <span>Product Builder</span>
-              <small>Design · SaaS</small>
-            </div>
-            <div class="live-connection">
-              <div class="link-orb" aria-label="Mutual match">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5 7 16a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0"/><path d="m15.5 9.5 1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/><path d="m8 12 8-0"/></svg>
+        <div class="seq-anim-container" id="seqAnimContainer">
+          <!-- Scene 1: Initial Discovery & Matchmaking -->
+          <div class="seq-scene scene-matchmaking active" data-scene="0">
+            <div class="profiles-row">
+              <div class="profile-3d">
+                <div class="avatar-3d priya"><img class="avatar-photo" src="Photos/ChatGPT Image Sep 2, 2026, 09_08_40 PM.png" alt="Priya Nandakumar"></div>
+                <div class="pname-3d">Priya Nandakumar</div>
+                <div class="prole-3d">Product Builder</div>
               </div>
-              <span class="connection-label">Mutual match</span>
-              <small>2 min ago</small>
+              <div class="link-icon-3d">
+                <svg viewBox="0 0 24 24"><path d="M8.5 14.5 7 16a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0"/><path d="m15.5 9.5 1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/><path d="m8 12 8-0"/></svg>
+                <div class="pulse-ring"></div>
+              </div>
+              <div class="profile-3d">
+                <div class="avatar-3d marcus"><img class="avatar-photo" src="Photos/ChatGPT Image Sep 2, 2026, 09_20_08 PM.png" alt="Rahul Sharma"></div>
+                <div class="pname-3d">Rahul Sharma</div>
+                <div class="prole-3d">Brand Designer</div>
+              </div>
             </div>
-            <div class="live-person">
-              <div class="live-avatar marcus">MW</div>
-              <strong>Marcus Webb</strong>
-              <span>Brand Designer</span>
-              <small>Brand · Motion</small>
+            <div class="scene-label">Step 1: Discovery & Matchmaking</div>
+          </div>
+
+          <!-- Scene 2: Active Connection Building -->
+          <div class="seq-scene scene-connection" data-scene="1">
+            <div class="pipeline-container">
+              <div class="profile-3d" style="width:80px; height:100px;">
+                <div class="avatar-3d priya" style="width:40px; height:40px; font-size:16px;">PN</div>
+              </div>
+              <div class="glass-pipe"></div>
+              <div class="floating-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="glass-pipe"></div>
+              <div class="floating-icon">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="glass-pipe"></div>
+              <div class="profile-3d" style="width:80px; height:100px;">
+                 <div class="avatar-3d marcus" style="width:40px; height:40px; font-size:16px;"></div>
+              </div>
             </div>
+            <div class="scene-label">Step 2: Active Connection Building</div>
           </div>
-          <div class="live-quote">
-            <div class="stars">★★★★★</div>
-            <p>"We matched on a Tuesday. By Friday we'd signed our first client together."</p>
-            <div class="who">Priya Nandakumar &amp; Marcus Webb · Members since 2026</div>
+
+          <!-- Scene 3: Collaborative Project Initiation -->
+          <div class="seq-scene scene-project" data-scene="2">
+            <div class="hub-container">
+              <div class="profile-3d" style="width:80px; height:100px;">
+                <div class="avatar-3d priya" style="width:40px; height:40px; font-size:16px;">PN</div>
+              </div>
+              <div class="data-line"></div>
+              <div class="center-hub">
+                <div class="handshake-icon">
+                  <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </div>
+                <div class="gear-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </div>
+              </div>
+              <div class="data-line"></div>
+              <div class="profile-3d" style="width:80px; height:100px;">
+                 <div class="avatar-3d marcus" style="width:40px; height:40px; font-size:16px;"></div>
+              </div>
+            </div>
+            <div class="scene-label">Step 3: Project Initiation & Strategy</div>
           </div>
-          <div class="live-panel-foot"><span>Warm introduction made</span><span>Private connection · Build something meaningful</span></div>
+
+          <!-- Scene 4: Real-World Success -->
+          <div class="seq-scene scene-success" data-scene="3">
+            <div class="result-card">
+              <div class="stars-3d">
+                <svg class="star-3d" viewBox="0 0 24 24" fill="#ffc107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="star-3d" viewBox="0 0 24 24" fill="#ffc107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="star-3d" viewBox="0 0 24 24" fill="#ffc107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="star-3d" viewBox="0 0 24 24" fill="#ffc107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="star-3d" viewBox="0 0 24 24" fill="#ffc107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="quote-3d">"We matched on a <span class="highlight">Tuesday</span>. By <span class="highlight">Friday</span> we'd <span class="highlight">signed</span> our <span class="highlight">first client</span> together."</p>
+              <div class="signature">
+                <div class="seal">
+                  <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </div>
+                <div class="date">Confirmed · 2026</div>
+              </div>
+            </div>
+            <div class="scene-label">Step 4: Real-World Success</div>
+          </div>
         </div>
-        <div class="tp-inner">
-          <div class="stars">★★★★★</div>
-          <p>"We matched on a Tuesday. By Friday we'd signed our first client together."</p>
-          <div class="who">Priya Nandakumar &amp; Marcus Webb — Members since 2026</div>
+
+        <!-- Progress Indicator -->
+        <div class="seq-progress" id="seqProgress">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
         </div>
       </div>
     </div>
@@ -821,7 +1152,7 @@
     <div class="process-step">
       <span class="pnum">03</span>
       <h3>Connect</h3>
-      <p>Matches open a private line — no cold outreach, no gatekeeping, just a warm introduction.</p>
+      <p>Matches open a private line - no cold outreach, no gatekeeping, just a warm introduction.</p>
     </div>
     <div class="process-step">
       <span class="pnum">04</span>
@@ -831,15 +1162,13 @@
   </div>
 </section>
 
-<section id="stories">
-  <div class="testimonial-wrap gsap-reveal">
-    <div class="stars">★★★★★</div>
-    <blockquote>"The right introduction, made at the right moment, is worth more than a thousand cold emails."</blockquote>
-    <div class="who"><b>Amara Chen</b> — Founder, in conversation with The Brivia Club</div>
-  </div>
-</section>
 
-<section>
+
+<section id="blog">
+  <div class="testimonial-wrap gsap-reveal" style="max-width:860px; margin:0 auto 40px; text-align:center;">
+    <div class="stars">★★★★★</div>
+    <blockquote style="font-size:26px;">"The real value of BriviaClub isn't the number of people you meet. It's the quality of the one introduction that changes what happens next."</blockquote>
+  </div>
   <div class="cta-banner gsap-reveal gsap-parallax">
     <h2>Ready to meet your <em>next collaborator?</em></h2>
     <p>Membership is by invitation and application. Request yours today.</p>
@@ -856,26 +1185,32 @@
         <div class="tag">Swipe. Match. Build</div>
       </div>
     </div>
-    <div class="footer-cols">
-      <div>
-        <h5>Company</h5>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Membership</a></li>
-          <li><a href="#">Press</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Privacy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Social</h5>
-        <ul>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">X</a></li>
-        </ul>
-      </div>
+  <div class="footer-cols">
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#members">How It Works</a></li>
+        <li><a href="#intros">Intros</a></li>
+        <li><a href="#blog">Join</a></li>
+      </ul>
     </div>
+    <div>
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="terms.html" target="_blank" rel="noopener">Terms & Conditions</a></li>
+        <li><a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Social</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">X</a></li>
+      </ul>
+    </div>
+  </div>
   </div>
   <div class="footer-bottom">
     <div>A member of Vinyl Group</div>
@@ -904,11 +1239,11 @@
     <div class="request-success" id="appRequestSuccess" role="status" aria-live="polite">
       <div class="success-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
       <h4>Request received</h4>
-      <p>Thanks—we’ll reach out shortly with your app access details.</p>
+      <p>Thanks – we’ll reach out shortly</p>
     </div>
     <div class="qr-frame">
       <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&color=76-22-11&bgcolor=255-255-255&data=https://thebriviaclub.com/download" alt="QR code to download The Brivia Club app" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-style:italic; color:#726558; font-size:14px; text-align:center; padding:20px;">QR code unavailable — visit thebriviaclub.com/download</div>
+      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-style:italic; color:#726558; font-size:14px; text-align:center; padding:20px;">QR code unavailable - visit thebriviaclub.com/download</div>
     </div>
     <div class="store-row">
       <a href="#">App Store</a>
@@ -932,17 +1267,17 @@ const avatarPalette = [
   'linear-gradient(135deg,#5c1c3a,#9c2e5a)',
 ];
 const people = [
-  {name:'Amara Chen', role:'Founder', tags:['Fintech','Web3'], init:'AC'},
-  {name:'Julian Cole', role:'Software Engineer', tags:['AI','Infra'], init:'JC'},
-  {name:'Priya Nandakumar', role:'Product Builder', tags:['Design','SaaS'], init:'PN'},
-  {name:'Marcus Webb', role:'Designer', tags:['Brand','Motion'], init:'MW'},
-  {name:'Sofia Rossi', role:'Investor', tags:['VC','Growth'], init:'SR'},
-  {name:'Kenji Tanaka', role:'Architect', tags:['Studio','Urban'], init:'KT'},
-  {name:'Elena Petrova', role:'Creative Director', tags:['Film','Brand'], init:'EP'},
-  {name:'Noah Bennett', role:'Founder', tags:['Climate','Hardware'], init:'NB'},
-  {name:'Layla Haddad', role:'Product Builder', tags:['Mobile','Design'], init:'LH'},
-  {name:'Theo Marchetti', role:'Software Engineer', tags:['Backend','ML'], init:'TM'},
   {name:'Yashika', role:'Software Engineer', location:'Punjab, India', tags:['Engineering','Product'], init:'Y', image:'Photos/yashika.jpeg', background:'Photos/yashikabg.jpeg'},
+  {name:'Yugansh', role:'Software Engineer', location:'Noida, India', tags:['Engineering','Product'], init:'YT', image:'Photos/yugansh.jpeg'},
+  {name:'Arjun Mehta', role:'Software Developer Intern', location:'Karnataka, India', tags:['ML','Backend'], init:'AM', image:'Photos/Arjun Mehta.png', background:'Photos/Arjun Mehta.png'},
+  {name:'Ananya Sharma', role:'Product Builder', location:'Pune, India', tags:['Mobile','Design'], init:'AS', image:'Photos/Ananya Sharma.png', background:'Photos/Ananya Sharma.png'},
+  {name:'Rohan Malhotra', role:'Investor', location:'Gurugram, India', tags:['VC','Growth'], init:'RM', image:'Photos/Rohan Malhotra.png', background:'Photos/Rohan Malhotra.png'},
+  {name:'Kavya Mehra', role:'Founder', location:'Karnataka, India', tags:['Fintech','Web3'], init:'KM', image:'Photos/Kavya Mehra.png', background:'Photos/Kavya Mehra.png'},
+  {name:'Kenji Tanaka', role:'Architect', location:'Maharashtra, India', tags:['Studio','Urban'], init:'KT', image:'Photos/Kenji Tanaka.png', background:'Photos/Kenji Tanaka.png'},
+  {name:'Aarav Mehta', role:'Designer', location:'Pune, India', tags:['Brand','Motion'], init:'AM', image:'Photos/Aarav Mehta.png', background:'Photos/Aarav Mehta.png'},
+  {name:'Kavya Reddy', role:'Creative Director', location:'Telangana, India', tags:['Film','Brand'], init:'KR', image:'Photos/Kavya Reddy.png', background:'Photos/Kavya Reddy.png'},
+  {name:'Ishita Kapoor', role:'Product Builder', location:'Tamil Nadu, India', tags:['Mobile','Design'], init:'IK', image:'Photos/Ishita Kapoor.png', background:'Photos/Ishita Kapoor.png'},
+  {name:'Ananya Deshmukh', role:'AI Engineer', location:'Pune, Maharashtra', tags:['AI','Engineering'], init:'AD', image:'Photos/Ananya Deshmukh.png', background:'Photos/Ananya Deshmukh.png'},
 ];
 
 /* ---------- Discover marquee ---------- */
@@ -975,51 +1310,43 @@ const stTiltStickyEl = document.querySelector('.st-tilt-sticky');
 
 function filmstripCardHTML(){
   const p1 = people[0], p2 = people[1], p3 = people[2], p4 = people[3];
+  const avatarHTML = (p, i) => p.image 
+    ? `<img class="mini-photo" src="${p.image}" alt="${p.name}" loading="lazy">`
+    : `<span style="background:${avatarPalette[i % avatarPalette.length]}">${p.init}</span>`;
   return `
-    <div class="mini-card mini-discover">
-      <div class="md-title">Discover members</div>
-      <div class="md-sub">Browse a curated network, filtered to what you're building.</div>
-      <div class="md-avatars">
-        <span style="background:${avatarPalette[0]}">${people[0].init}</span>
-        <span style="background:${avatarPalette[1]}">${people[1].init}</span>
-        <span style="background:${avatarPalette[2]}">${people[2].init}</span>
-        <span style="background:${avatarPalette[3]}">+7</span>
-      </div>
-      <div class="md-stats"><span>12.4k members</span><span>54 countries</span></div>
-    </div>
     <div class="mini-card match-mini">
-      <div class="mini-avatar" style="background:${avatarPalette[0]}">${p1.init}</div>
+      <div class="mini-avatar">${avatarHTML(p1, 0)}</div>
       <div class="mini-info">
         <div class="mini-name">${p1.name}</div>
         <div class="mini-role">${p1.role}</div>
-        <div class="mini-time">Fintech · Web3 · 94% aligned</div>
+        <div class="mini-time">${p1.tags ? p1.tags.join(' · ') : ''} · 94% aligned</div>
       </div>
       <span class="mini-badge">New match</span>
     </div>
     <div class="mini-card message-mini">
-      <div class="mini-avatar" style="background:${avatarPalette[1]}">${p2.init}</div>
+      <div class="mini-avatar">${avatarHTML(p2, 1)}</div>
       <div class="mini-msg">
         <div class="mini-name">${p2.name}</div>
-        <p>"Loved what you're building — would love to trade notes sometime."</p>
+        <p>"Loved what you're building - would love to trade notes sometime."</p>
       </div>
       <div class="mini-time">Warm introduction · 2 min ago</div>
       <button class="mini-reply">Reply</button>
     </div>
     <div class="mini-card message-mini">
-      <div class="mini-avatar" style="background:${avatarPalette[2]}">${p3.init}</div>
+      <div class="mini-avatar">${avatarHTML(p3, 2)}</div>
       <div class="mini-msg">
         <div class="mini-name">${p3.name}</div>
-        <p>"We should talk — I think there's a real overlap here."</p>
+        <p>"We should talk - I think there's a real overlap here."</p>
       </div>
       <div class="mini-time">Shared interest · Design + SaaS</div>
       <button class="mini-reply">Reply</button>
     </div>
     <div class="mini-card match-mini">
-      <div class="mini-avatar" style="background:${avatarPalette[3]}">${p4.init}</div>
+      <div class="mini-avatar">${avatarHTML(p4, 3)}</div>
       <div class="mini-info">
         <div class="mini-name">${p4.name}</div>
         <div class="mini-role">${p4.role}</div>
-        <div class="mini-time">Brand · Motion · 89% aligned</div>
+        <div class="mini-time">${p4.tags ? p4.tags.join(' · ') : ''} · 89% aligned</div>
       </div>
       <span class="mini-badge">New match</span>
     </div>
@@ -1031,6 +1358,7 @@ function filmstripCardHTML(){
     </div>`;
 }
 function featureCardsHTML(){
+  const p1 = people[0], p2 = people[1], p3 = people[2];
   return `
     <article class="feature-card">
       <div class="feature-card-copy">
@@ -1041,9 +1369,9 @@ function featureCardsHTML(){
       <div class="feature-visual feature-network">
         <div class="network-orbit"></div>
         <div class="network-profile">
-          <div class="np-avatar">AC</div>
-          <div class="np-name">Amara Chen</div>
-          <div class="np-role">Founder · Fintech</div>
+          <div class="np-avatar"><img class="np-photo" src="${p1.image}" alt="${p1.name}" loading="lazy"></div>
+          <div class="np-name">${p1.name}</div>
+          <div class="np-role">${p1.role}${p1.tags && p1.tags.length ? ' · ' + p1.tags[0] : ''}</div>
         </div>
         <div class="network-chip one">Product builders</div>
         <div class="network-chip two">94% aligned</div>
@@ -1053,13 +1381,13 @@ function featureCardsHTML(){
       <div class="feature-card-copy">
         <span class="feature-card-step">02 / Introduce</span>
         <h3>Start with a reason to talk.</h3>
-        <p>Share what you're building and let the right people find a natural point of overlap—without the cold outreach.</p>
+        <p>Share what you're building and let the right people find a natural point of overlap-without the cold outreach.</p>
       </div>
       <div class="feature-visual feature-collab">
         <div class="collab-window">
           <div class="cw-top"><span>New introduction</span><span class="cw-dot"></span></div>
           <h4>A thoughtful message opens the door.</h4>
-          <p>"Loved what you're building. I think there is a real overlap here—would love to trade notes."</p>
+          <p>"Loved what you're building. I think there is a real overlap here-would love to trade notes."</p>
           <div class="collab-tags"><span>Warm connection</span><span>Shared ambition</span><span>Private line</span></div>
         </div>
       </div>
@@ -1070,12 +1398,12 @@ function featureCardsHTML(){
         <h3>Turn the introduction into momentum.</h3>
         <p>Conversations become collaborations, co-founders, clients, and the kind of relationships that keep compounding.</p>
       </div>
-      <div class="feature-visual feature-connect">
-        <div class="connect-line"></div>
-        <div class="connect-person left"><div class="cp-avatar">PN</div><strong>Priya</strong><small>Product builder</small></div>
-        <div class="connect-person right"><div class="cp-avatar">MW</div><strong>Marcus</strong><small>Brand designer</small></div>
-        <div class="connect-caption">One introduction. A world of possibilities.</div>
-      </div>
+        <div class="feature-visual feature-connect">
+          <div class="connect-line"></div>
+          <div class="connect-person left"><div class="cp-avatar ${p2.image ? 'has-image' : ''}" style="${p2.image ? `background-image:url('${p2.image}');` : ''} background-size:cover; background-position:center;">${p2.image ? '' : p2.init}</div><strong>${p2.name.split(' ')[0]}</strong><small>${p2.role}</small></div>
+          <div class="connect-person right"><div class="cp-avatar ${p3.image ? 'has-image' : ''}" style="${p3.image ? `background-image:url('${p3.image}');` : ''} background-size:cover; background-position:center;">${p3.image ? '' : p3.init}</div><strong>${p3.name.split(' ')[0]}</strong><small>${p3.role}</small></div>
+          <div class="connect-caption">One introduction. A world of possibilities.</div>
+        </div>
     </article>`;
 }
 if(stFilmstripEl) stFilmstripEl.innerHTML = featureCardsHTML();
@@ -1090,7 +1418,13 @@ let cycleIndex = 4;
 
 function cardHTML(idx){
   const p = deckData[idx % deckData.length];
-  return `<div class="avatar" style="background:${avatarPalette[idx % avatarPalette.length]}">${p.init}<span class="status-dot"></span></div>
+  const avatarContent = p.image 
+    ? `<img class="card-photo" src="${p.image}" alt="${p.name}" loading="lazy"><span class="status-dot"></span>`
+    : `${p.init}<span class="status-dot"></span>`;
+  const avatarStyle = p.image 
+    ? `background-image:url('${p.background || p.image}'); background-size:cover; background-position:top center;`
+    : `background:${avatarPalette[idx % avatarPalette.length]}`;
+  return `<div class="avatar" style="${avatarStyle}">${avatarContent}</div>
     <div class="info">
       <div class="pname">${p.name}</div>
       <div class="prole">${p.role}</div>
@@ -1113,9 +1447,12 @@ function applyStackStyle(card, pos){
   // pos 0 = front/top
   const scale = 1 - pos * 0.06;
   const y = pos * 16;
+  const z = pos * 40;
   card.style.zIndex = 10 - pos;
-  card.style.transform = `translateY(${y}px) scale(${scale})`;
+  card.style.transform = `translateY(${y}px) translateZ(${z}px) scale(${scale})`;
   card.style.opacity = pos > 3 ? '0' : (1 - pos * 0.18);
+  if(pos === 0) card.classList.add('front');
+  else card.classList.remove('front');
 }
 renderDeck();
 
@@ -1246,6 +1583,120 @@ async function swipeCycle(){
 }
 function scheduleNext(){ setTimeout(swipeCycle, 1400); }
 
+/* ---------- Generate floating particles ---------- */
+function createParticles(){
+  const particlesEl = document.getElementById('particles');
+  const particleCount = 20;
+  for(let i=0; i<particleCount; i++){
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    const left = Math.random() * 100;
+    const top = Math.random() * 100;
+    const size = Math.random() * 4 + 2;
+    const duration = Math.random() * 6 + 6;
+    const delay = Math.random() * 2;
+    dot.style.left = `${left}%`;
+    dot.style.top = `${top}%`;
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.animationDuration = `${duration}s`;
+    dot.style.animationDelay = `${delay}s`;
+    particlesEl.appendChild(dot);
+  }
+}
+createParticles();
+
+/* ---------- Mouse-tracking 3D tilt ---------- */
+document.addEventListener('mousemove', (e) => {
+  const cards = document.querySelectorAll('.profile-card');
+  if(cards.length === 0) return;
+  const mouseX = e.clientX / window.innerWidth - 0.5;
+  const mouseY = e.clientY / window.innerHeight - 0.5;
+  const maxTilt = 12; // degrees
+  
+  cards.forEach((card, i) => {
+    const pos = parseInt(card.dataset.pos) || 0;
+    const depthFactor = 1 - pos * 0.2;
+    const tiltX = mouseY * maxTilt * depthFactor;
+    const tiltY = -mouseX * maxTilt * depthFactor;
+    card.style.transform = `translateZ(${40 * pos}px) translateY(${pos * 16}px) scale(${1 - pos * 0.06}) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+  });
+});
+
+document.addEventListener('mouseleave', () => {
+  const cards = document.querySelectorAll('.profile-card');
+  cards.forEach((card) => {
+    card.style.transform = '';
+    card.classList.remove('front');
+  });
+});
+
+/* ---------- Sequential 3D Animation Controller ---------- */
+(function() {
+  let currentScene = 0;
+  const totalScenes = 4;
+  let animInterval = null;
+  const sceneDuration = 4000; // 4 seconds per scene
+
+  function showScene(index) {
+    const scenes = document.querySelectorAll('.seq-scene');
+    const dots = document.querySelectorAll('.seq-progress .step-dot');
+
+    scenes.forEach((scene, i) => {
+      scene.classList.remove('active', 'exit');
+      if (i === index) {
+        scene.classList.add('active');
+      } else if (i < index) {
+        scene.classList.add('exit');
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+
+    currentScene = index;
+  }
+
+  function nextScene() {
+    const next = (currentScene + 1) % totalScenes;
+    showScene(next);
+  }
+
+  function startSequentialAnim() {
+    if (animInterval) return;
+    showScene(0);
+    animInterval = setInterval(nextScene, sceneDuration);
+  }
+
+  // Start animation when the section is visible
+  const seqContainer = document.getElementById('seqAnimContainer');
+  if (seqContainer) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startSequentialAnim();
+        } else {
+          if (animInterval) {
+            clearInterval(animInterval);
+            animInterval = null;
+          }
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(seqContainer);
+  }
+
+  // Expose for manual control if needed
+  window.seqAnim = {
+    next: nextScene,
+    goTo: showScene,
+    start: startSequentialAnim,
+    stop: () => { if (animInterval) { clearInterval(animInterval); animInterval = null; } }
+  };
+})();
+
 let started = false;
 function startExperience(){
   if(started) return;
@@ -1285,7 +1736,9 @@ document.getElementById('closeModal').addEventListener('click', closeModalFn);
 scanModal.addEventListener('click', (e) => { if(e.target === scanModal) closeModalFn(); });
 document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModalFn(); });
 
-appRequestForm.addEventListener('submit', (e) => {
+const GOOGLE_SCRIPT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzoaApE00oBSiAF8ZayKoDfjEfqCT6K2DLTPhrWTp8NEhrY1JsXTVuN0y22_-jX5Ivm/exec';
+
+appRequestForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const submitButton = appRequestForm.querySelector('button[type="submit"]');
   const formData = Object.fromEntries(new FormData(appRequestForm).entries());
@@ -1298,6 +1751,29 @@ appRequestForm.addEventListener('submit', (e) => {
     localStorage.setItem('briviaAppRequests', JSON.stringify(previousRequests));
   }catch(error){
     // The success state still works if browser storage is unavailable.
+  }
+
+  // Send to Google Sheet if endpoint is configured
+  if (GOOGLE_SCRIPT_ENDPOINT && !GOOGLE_SCRIPT_ENDPOINT.includes('YOUR_GOOGLE_SCRIPT')) {
+    try {
+      const params = new URLSearchParams({
+        name: formData.name || '',
+        mobile: formData.mobile || '',
+        email: formData.email || '',
+        submittedAt: new Date().toISOString()
+      });
+      // Ensure spaces are encoded as %20 instead of +
+      const body = params.toString().replace(/\+/g, '%20');
+
+      await fetch(GOOGLE_SCRIPT_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
+      });
+    } catch (err) {
+      console.warn('Sheet sync failed, local save preserved:', err);
+    }
   }
 
   setTimeout(() => {
